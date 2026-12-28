@@ -1,3 +1,5 @@
+%% Adapted from rtracklayer/man/TwoBitFile-class.Rd by Michael Lawrence
+%% (Artistic-2.0).
 \name{TwoBitFile-class}
 \docType{class}
 

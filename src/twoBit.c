@@ -1,3 +1,5 @@
+/* Adapted from rtracklayer/src/twoBit.c by Michael Lawrence (Artistic-2.0). */
+
 #include <kent/common.h>
 #include <kent/dnaseq.h>
 #include <kent/twoBit.h>

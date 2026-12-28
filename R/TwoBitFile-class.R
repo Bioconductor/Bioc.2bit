@@ -2,6 +2,8 @@
 ### UCSC 2bit support
 ### -------------------------------------------------------------------------
 ###
+### Adapted from rtracklayer/R/twobit.R by Michael Lawrence (Artistic-2.0).
+###
 
 ### - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ### TwoBitFile class
