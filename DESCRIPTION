@@ -7,12 +7,13 @@ Version: 0.0.0
 License: Artistic-2.0
 Encoding: UTF-8
 Authors@R: c(
-	person("Hervé", "Pagès", role=c("aut", "cre"),
-	       email="hpages.on.github@gmail.com"),
-	person("Michael", "Lawrence", role="aut"),
-	person("Marcel", "Ramos", role="ctb"),
-	person("Claude Opus 5.6", role="ctb",
-	       comment="AI model by Anthropic"))
+    person("Hervé", "Pagès", role=c("aut", "cre"),
+        email="hpages.on.github@gmail.com"),
+    person("Michael", "Lawrence", role="aut"),
+    person("Marcel", "Ramos", , "marcel.ramos@sph.cuny.edu", "ctb",
+        c(ORCID = "0000-0002-3242-0582")),
+    person("Claude", "Opus 5.6", , "noreply@anthropic.com", role = "ctb")
+    )
 Depends: S4Vectors, IRanges, Biostrings
 Imports: methods, BiocGenerics, BiocIO, Seqinfo, GenomicRanges
 LinkingTo: Rtwobitlib, S4Vectors, IRanges, XVector, Biostrings
