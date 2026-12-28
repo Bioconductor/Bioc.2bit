@@ -138,3 +138,27 @@ test_that("masks are written to the 2bit file", {
     expect_identical(as.character(import(out)),
                      c(masked="ACGTNNGTACGT", unmasked="ACGTNNGTACGT"))
 })
+
+test_that("'twoBit' pointers cannot be used after they are freed", {
+    skip_if_not_installed("Rtwobitlib")
+    out <- tempfile(fileext=".2bit")
+    on.exit(unlink(out))
+    twoBit <- Bioc.2bit:::.DNAString_to_twoBit(DNAString("ACGTNNGT"), "a")
+
+    ## a failed write leaves the pointers usable
+    bad_path <- file.path(tempfile(), "x.2bit")
+    expect_error(Bioc.2bit:::.TwoBits_export(list(twoBit), bad_path))
+
+    ## same pointer twice in the list (import() rejects duplicated names)
+    Bioc.2bit:::.TwoBits_export(list(twoBit, twoBit), out)
+    expect_identical(Rtwobitlib::twobit_read(out),
+                     c(a="ACGTNNGT", a="ACGTNNGT"))
+    md5 <- tools::md5sum(out)
+
+    ## a second write fails without touching the file
+    expect_error(Bioc.2bit:::.TwoBits_export(list(twoBit), out),
+                 "no longer valid")
+    expect_identical(tools::md5sum(out), md5)
+    rm(twoBit)
+    expect_no_error(gc())
+})
