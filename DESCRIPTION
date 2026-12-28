@@ -9,7 +9,10 @@ Encoding: UTF-8
 Authors@R: c(
 	person("Hervé", "Pagès", role=c("aut", "cre"),
 	       email="hpages.on.github@gmail.com"),
-	person("Michael", "Lawrence", role="aut"))
+	person("Michael", "Lawrence", role="aut"),
+	person("Marcel", "Ramos", role="ctb"),
+	person("Claude Opus 5.6", role="ctb",
+	       comment="AI model by Anthropic"))
 Depends: S4Vectors, IRanges, Biostrings
 Imports: methods, BiocGenerics, BiocIO, Seqinfo, GenomicRanges
 LinkingTo: Rtwobitlib, S4Vectors, IRanges, XVector, Biostrings
