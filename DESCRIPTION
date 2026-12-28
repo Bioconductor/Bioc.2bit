@@ -2,13 +2,17 @@ Package: Bioc.2bit
 Title: Read/write 2bit files in Bioconductor
 Description: A set of low-level utilities to read/write 2bit files in
 	Bioconductor.
-biocViews: Infrastructure, DataImport, GenomeAssemby
+biocViews: Infrastructure, DataImport, GenomeAssembly
 Version: 0.0.0
 License: Artistic-2.0
 Encoding: UTF-8
-Authors@R: person("Hervé", "Pagès", role=c("aut", "cre"),
-	          email="hpages.on.github@gmail.com")
+Authors@R: c(
+	person("Hervé", "Pagès", role=c("aut", "cre"),
+	       email="hpages.on.github@gmail.com"),
+	person("Michael", "Lawrence", role="aut"))
 Depends: S4Vectors, IRanges, Biostrings
+Imports: methods, BiocGenerics, BiocIO, Seqinfo, GenomicRanges
 LinkingTo: Rtwobitlib, S4Vectors, IRanges, XVector, Biostrings
-Suggests: testthat, knitr, rmarkdown, BiocStyle
+Suggests: Rtwobitlib, testthat, knitr, rmarkdown, BiocStyle
+SystemRequirements: GNU make
 VignetteBuilder: knitr

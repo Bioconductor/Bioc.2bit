@@ -7,7 +7,9 @@
 static const R_CallMethodDef callMethods[] = {
 
 /* twoBit.c */
+	CALLMETHOD_DEF(DNAString_to_twoBit, 3),
 	CALLMETHOD_DEF(TwoBits_write, 2),
+	CALLMETHOD_DEF(TwoBitFile_seqlengths, 1),
 	CALLMETHOD_DEF(TwoBitFile_read, 4),
 
 	{NULL, NULL, 0}

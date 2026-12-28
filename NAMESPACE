@@ -1,2 +1,21 @@
-useDynLib(Bioc.2bit)
+useDynLib(Bioc.2bit, .registration=TRUE)
 
+import(methods)
+importFrom(BiocGenerics, path, strand, start, end, width)
+import(S4Vectors)
+import(IRanges)
+importFrom(Seqinfo, Seqinfo, seqinfo, seqlevels, seqnames)
+importClassesFrom(GenomicRanges, GenomicRanges)
+import(Biostrings)
+importClassesFrom(BiocIO, BiocFile)
+importFrom(BiocIO, import, export)
+
+exportClasses(TwoBitFile)
+
+export(TwoBitFile)
+
+exportMethods(
+    seqinfo, getSeq,
+    import, import.2bit,
+    export, export.2bit
+)
