@@ -1,6 +1,5 @@
 .onLoad <- function(libname, pkgname)
-{
-}
+{}
 
 .onUnload <- function(libpath)
 {
@@ -8,4 +7,3 @@
     gc()
     library.dynam.unload("Bioc.2bit", libpath)
 }
-
