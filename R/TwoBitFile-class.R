@@ -120,7 +120,8 @@ setMethod("import", "TwoBitFile",
           {
             lkup <- get_seqtype_conversion_lookup("B", "DNA")
             sl <- .seqlengths_TwoBitFile(con)
-            idx <- match(as.character(seqnames(which)), seqlevels(con))
+            idx <- match(as.character(seqnames(which)),
+                         fastaSeqnames(names(sl)))
             sn <- names(sl)[idx]
             if (any(is.na(sn))) {
                 stop("'seqnames' not in 2bit file: ",
